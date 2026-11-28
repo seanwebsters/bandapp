@@ -16,3 +16,16 @@ not portraits of the band.
 To swap in licensed official artwork later, add the files and change the paths in
 `src/artists/bonJovi.ts` (`assets`, each album's `cover`, and the vault `media.src`).
 A missing file falls back to the generated art, so no image ever shows as broken.
+
+## AI-painted versions (OpenAI)
+
+`scripts/gen-bonjovi-ai.py` generates painted, game-quality versions of every
+image above with OpenAI's image model. It saves them as `.png` files here and
+switches `src/artists/bonJovi.ts` over to them automatically:
+
+```bash
+OPENAI_API_KEY=sk-... python3 scripts/gen-bonjovi-ai.py
+```
+
+The prompts describe original, era-inspired scenes with generic cartoon musicians.
+They don't recreate real people or official album art.
