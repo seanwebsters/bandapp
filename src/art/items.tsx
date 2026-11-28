@@ -4,6 +4,7 @@
  * and its album palette.
  */
 import type { AlbumMotif, AlbumPalette, AlbumWorld, ItemDef } from '../artists/types';
+import { SafeImg } from '../ui/SafeImg';
 import { shade } from './iso';
 
 function rnd(seed: number) {
@@ -14,7 +15,12 @@ function rnd(seed: number) {
   };
 }
 
-export function CoverArt({ motif, p, title, seed = 1, size = 120 }: { motif: AlbumMotif; p: AlbumPalette; title?: string; seed?: number; size?: number }) {
+export function CoverArt({ cover, ...rest }: { cover?: string; motif: AlbumMotif; p: AlbumPalette; title?: string; seed?: number; size?: number }) {
+  const size = rest.size ?? 120;
+  return <SafeImg src={cover} alt={rest.title ?? ''} style={{ width: size, height: size, objectFit: 'cover', display: 'block' }} fallback={<CoverSvg {...rest} />} />;
+}
+
+function CoverSvg({ motif, p, title, seed = 1, size = 120 }: { motif: AlbumMotif; p: AlbumPalette; title?: string; seed?: number; size?: number }) {
   const id = `cv${motif}${seed}`;
   const r = rnd(seed);
   return (
@@ -144,7 +150,7 @@ export function ItemArt({ item, album, size = 120, locked = false }: { item: Ite
   if (item.category === 'artwork') {
     return (
       <div style={{ ...style, width: size * 0.82, height: size * 0.82, margin: `${size * 0.09}px auto`, boxShadow: '0 8px 24px rgba(0,0,0,.45)', borderRadius: 4, overflow: 'hidden' }}>
-        <CoverArt motif={album.motif} p={p} title={album.name} seed={item.seed} size={size * 0.82} />
+        <CoverArt cover={album.cover} motif={album.motif} p={p} title={album.name} seed={item.seed} size={size * 0.82} />
       </div>
     );
   }
@@ -239,7 +245,7 @@ export function ItemArt({ item, album, size = 120, locked = false }: { item: Ite
         <g>
           <rect x="18" y="6" width="64" height="88" rx="2" fill={p.deep} stroke="#fff" strokeOpacity=".2" />
           <foreignObject x="22" y="10" width="56" height="56">
-            <CoverArt motif={album.motif} p={p} seed={item.seed + 3} size={56} />
+            <CoverArt cover={album.cover} motif={album.motif} p={p} seed={item.seed + 3} size={56} />
           </foreignObject>
           <text x="50" y="76" textAnchor="middle" fontSize="7" fontWeight="900" letterSpacing="1" fill={glow}>{album.name.toUpperCase()}</text>
           <text x="50" y="85" textAnchor="middle" fontSize="4.5" fontWeight="600" letterSpacing="1.5" fill="#fff" opacity=".8">WORLD TOUR · {album.year}</text>

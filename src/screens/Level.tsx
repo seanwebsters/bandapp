@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { sfx, stopAmbient } from '../audio/audio';
 import { Performer } from '../art/people';
+import { SafeImg } from '../ui/SafeImg';
 import { getLevel, LEVELS_PER_ALBUM, starRating, TOTAL_LEVELS, type Goal } from '../engine/levels';
 import { DISCO, LINE_V, type MoveResult, type Step } from '../engine/match3';
 import { LevelSession } from '../engine/session';
@@ -255,7 +256,7 @@ export function LevelScreen({ n }: { n: number }) {
           <i style={{ background: '#ffffff' }} />
           <i style={{ background: album.palette.accent }} />
         </div>
-        <Performer hair={artist.heroHair} color={album.palette.glow} />
+        <SafeImg src={artist.assets?.hero} alt={artist.name} className="hero-photo" fallback={<Performer hair={artist.heroHair} color={album.palette.glow} />} />
         <div className="hud">
           <div className={`moves-box ${movesLeft <= 5 && phase === 'play' ? 'low' : ''}`}>
             <span>Moves</span>

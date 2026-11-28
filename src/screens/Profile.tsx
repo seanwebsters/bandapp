@@ -84,7 +84,7 @@ export function Profile() {
         <div className="fav-row">
           {artist.albums.map((a, k) => (
             <button key={a.id} className={`fav ${s.profile.favourite === k ? 'on' : ''}`} onClick={() => setProfile({ favourite: k })}>
-              <CoverArt motif={a.motif} p={a.palette} seed={k + 1} size={58} />
+              <CoverArt cover={a.cover} motif={a.motif} p={a.palette} seed={k + 1} size={58} />
             </button>
           ))}
         </div>

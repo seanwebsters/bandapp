@@ -33,7 +33,7 @@ export function Play() {
             <section key={al.id} className={`era ${open ? '' : 'locked'}`} style={{ background: `linear-gradient(180deg, ${al.palette.sky[0]}, ${al.palette.deep})` }}>
               <div className="era-head" onClick={() => push({ kind: 'album', index: a })}>
                 <div className="era-cover">
-                  <CoverArt motif={al.motif} p={al.palette} seed={a + 1} size={84} title={al.name} />
+                  <CoverArt cover={al.cover} motif={al.motif} p={al.palette} seed={a + 1} size={84} title={al.name} />
                 </div>
                 <div>
                   <div className="eyebrow" style={{ color: al.palette.glow }}>Era {a + 1} · {al.year}</div>

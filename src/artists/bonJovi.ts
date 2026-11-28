@@ -17,6 +17,7 @@ const ID = 'bon-jovi';
 
 const albums: AlbumWorld[] = [
   {
+    cover: '/artists/bon-jovi/covers/slippery.svg',
     id: 'slippery', name: 'Slippery When Wet', year: 1986, tagline: 'The record that went everywhere.',
     story: 'The breakthrough era: arena-sized choruses, big hair and the album that took a band from New Jersey to the world.',
     palette: { sky: ['#1a0a24', '#c8186a'], ground: '#3a2a4a', groundSide: '#14081e', accent: '#ff2f8a', glow: '#ffd0e8', deep: '#0c0412' },
@@ -26,6 +27,7 @@ const albums: AlbumWorld[] = [
     items: quickItems(ID, 0, 'Slippery When Wet', ['Ripped Denim Stage Jacket', 'Slippery When Wet LP', 'Era Single 7"', 'Slippery When Wet Cover', 'Talk-Box Guitar', 'World Tour Poster', 'Soundcheck Photo', 'Tour Ticket Stub', 'Collector Test Pressing', 'Breakthrough Award']),
   },
   {
+    cover: '/artists/bon-jovi/covers/new-jersey.svg',
     id: 'new-jersey', name: 'New Jersey', year: 1988, tagline: 'Home state. Stadium sound.',
     story: 'A love letter to home, written at full volume — the era of non-stop touring and sold-out stadiums.',
     palette: { sky: ['#0a0f2e', '#8a1a1a'], ground: '#2b2f5e', groundSide: '#15143a', accent: '#ff3a3a', glow: '#ffd27a', deep: '#07051a' },
@@ -35,6 +37,7 @@ const albums: AlbumWorld[] = [
     items: quickItems(ID, 1, 'New Jersey', ['Leather Fringe Jacket', 'New Jersey LP', 'Era Single 7"', 'New Jersey Cover', 'Double-Neck Guitar', 'Stadium Tour Poster', 'Backstage Photo', 'Stadium Pass', 'Collector Test Pressing', 'Platinum Disc']),
   },
   {
+    cover: '/artists/bon-jovi/covers/keep-the-faith.svg',
     id: 'keep-the-faith', name: 'Keep the Faith', year: 1992, tagline: 'Reinvented, not replaced.',
     story: 'New decade, new sound: shorter hair, deeper songs and a record built on grit and heart.',
     palette: { sky: ['#2a0808', '#e0a070'], ground: '#6a8a5a', groundSide: '#4a2a1a', accent: '#c8203a', glow: '#fff0d8', deep: '#1a0404' },
@@ -44,6 +47,7 @@ const albums: AlbumWorld[] = [
     items: quickItems(ID, 2, 'Keep the Faith', ['Faith Era Vest', 'Keep the Faith LP', 'Era Single 7"', 'Keep the Faith Cover', 'Grand Piano Keys', 'Festival Poster', 'Rehearsal Photo', 'Festival Wristband', 'Collector Test Pressing', 'Live Act Award']),
   },
   {
+    cover: '/artists/bon-jovi/covers/crush.svg',
     id: 'crush', name: 'Crush', year: 2000, tagline: 'A new millennium anthem.',
     story: 'The comeback that crossed generations — a turn-of-the-century record built for singalongs.',
     palette: { sky: ['#03122e', '#2a8aff'], ground: '#bfd6f0', groundSide: '#2a4a7a', accent: '#3fa8ff', glow: '#e6f6ff', deep: '#020a1a' },
@@ -53,6 +57,7 @@ const albums: AlbumWorld[] = [
     items: quickItems(ID, 3, 'Crush', ['Chrome Stage Coat', 'Crush LP', 'Era Single 7"', 'Crush Cover', 'Silver Microphone', 'Arena Tour Poster', 'Arena Photo', 'Arena Ticket', 'Collector Test Pressing', 'Album of the Era']),
   },
   {
+    cover: '/artists/bon-jovi/covers/have-a-nice-day.svg',
     id: 'have-a-nice-day', name: 'Have a Nice Day', year: 2005, tagline: 'Still standing.',
     story: 'Two decades in and louder than ever: an era of defiance, smiles and stadium encores.',
     palette: { sky: ['#05030f', '#4a1a6a'], ground: '#3a2e6e', groundSide: '#120b2e', accent: '#ffcf3a', glow: '#fff3c4', deep: '#05030f' },
@@ -68,13 +73,13 @@ const placeholder = (what: string) =>
 
 const vault: VaultEntry[] = [
   { id: 'v-msg-welcome', kind: 'message', album: 0, title: 'Artist welcome message', unlock: { type: 'level', value: 2 }, body: placeholder('video or written message from the band') },
-  { id: 'v-photo-1', kind: 'photo', album: 0, title: 'Behind the scenes, 1986', unlock: { type: 'level', value: 3 }, media: { kind: 'procedural', seed: 13 } },
+  { id: 'v-photo-1', kind: 'photo', album: 0, title: 'Behind the scenes, 1986', unlock: { type: 'level', value: 3 }, media: { kind: 'url', src: '/artists/bon-jovi/photos/photo-1.svg', mime: 'image/svg+xml' } },
   { id: 'v-audio-0', kind: 'audio', album: 0, title: 'Slippery When Wet era — synth demo', unlock: { type: 'level', value: 5 }, media: { kind: 'procedural', seed: 0 } },
   { id: 'v-lyrics-0', kind: 'lyrics', album: 0, title: 'Handwritten lyric sheet', unlock: { type: 'level', value: 8 }, body: placeholder('handwritten lyric scan') },
   { id: 'v-merch-0', kind: 'merch', album: 0, title: 'Slippery When Wet wallpaper', unlock: { type: 'level', value: 6 }, media: { kind: 'procedural', seed: 0 } },
   { id: 'v-diary-1', kind: 'diary', album: 1, title: 'Tour diary', unlock: { type: 'stars', value: 8 }, body: placeholder('tour diary') },
   { id: 'v-audio-1', kind: 'audio', album: 1, title: 'New Jersey era — synth demo', unlock: { type: 'level', value: 13 }, media: { kind: 'procedural', seed: 1 } },
-  { id: 'v-photo-2', kind: 'photo', album: 2, title: 'On the road', unlock: { type: 'level', value: 18 }, media: { kind: 'procedural', seed: 31 } },
+  { id: 'v-photo-2', kind: 'photo', album: 2, title: 'On the road', unlock: { type: 'level', value: 18 }, media: { kind: 'url', src: '/artists/bon-jovi/photos/photo-2.svg', mime: 'image/svg+xml' } },
   { id: 'v-audio-2', kind: 'audio', album: 2, title: 'Keep the Faith era — synth demo', unlock: { type: 'level', value: 21 }, media: { kind: 'procedural', seed: 2 } },
   { id: 'v-audio-3', kind: 'audio', album: 3, title: 'Crush era — synth demo', unlock: { type: 'level', value: 29 }, media: { kind: 'procedural', seed: 3 } },
   { id: 'v-audio-4', kind: 'audio', album: 4, title: 'Have a Nice Day era — synth demo', unlock: { type: 'fanLevel', value: 12 }, media: { kind: 'procedural', seed: 4 } },
@@ -102,6 +107,8 @@ export const bonJovi: ArtistConfig = {
     locationNames: { studio: 'The Garage Studio', arena: 'The Stadium', museum: 'The Hall of Fame', backstage: 'The Tour Bus', vault: 'The Vault', festival: 'The Boardwalk' },
   },
   heroHair: 'long',
+  // Licensed assets: drop files into public/artists/bon-jovi/ (see README there).
+  assets: { logo: '/artists/bon-jovi/logo.svg', hero: '/artists/bon-jovi/hero.svg', splash: '/artists/bon-jovi/splash.svg' },
   fanPassName: 'Backstage Pass',
   currencyName: 'Coins',
   albums,

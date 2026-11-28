@@ -31,4 +31,4 @@ Vault entries accept `media: { kind: 'url', src, mime }`, so a CMS can upload re
 
 ## Real-artist branding
 
-The `bon-jovi` config is a **private test**. It uses only factual information (names, album and song titles, years). Every lyric, message, photo and recording slot is a marked placeholder, and the music previews are original synth demos. Don't release a real artist's name or marks publicly without a licence from the artist or label. The default build stays on VELVET SKY.
+The `bon-jovi` config is a **private test**. It uses only factual information (names, album and song titles, years). Its visuals are original cartoon illustrations inspired by each era (`scripts/gen-bonjovi-art.py`), not official artwork. Every lyric, message and recording slot is a marked placeholder, and the music previews are original synth demos. Real licensed images can be dropped in later (see `public/artists/bon-jovi/README.md`). Don't release a real artist's name or marks publicly without a licence from the artist or label. The default build stays on VELVET SKY.

@@ -2,6 +2,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { sfx } from '../audio/audio';
 import { livesNow, MAX_LIVES, useArtist, useGame } from '../state/store';
 import { CoinIcon, HeartIcon, I, StarIcon } from './icons';
+import { SafeImg } from './SafeImg';
 
 export function Btn({
   children, onClick, tone = 'pink', size = 'md', disabled, className = '', style, wide,
@@ -139,11 +140,12 @@ export function Progress({ value, max, tone = 'pink', label }: { value: number; 
 export function Logo({ size = 1 }: { size?: number }) {
   const a = useArtist();
   const name = a.typography.logoCase === 'upper' ? a.name.toUpperCase() : a.name;
-  return (
+  const text = (
     <div className="artist-logo" style={{ fontSize: `${size * 1.6}rem`, fontWeight: a.typography.logoWeight, letterSpacing: a.typography.logoTracking }}>
       {name}
     </div>
   );
+  return <SafeImg key={a.id} src={a.assets?.logo} alt={a.name} className="artist-logo-img" style={{ height: `${size * 2.4}rem` }} fallback={text} />;
 }
 
 export function ScreenHeader({ title, sub, onBack, right }: { title: ReactNode; sub?: ReactNode; onBack?: () => void; right?: ReactNode }) {

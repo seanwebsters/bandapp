@@ -75,6 +75,8 @@ export interface AlbumWorld {
   items: ItemDef[];
   /** Star cost to unlock this world on the map (0 for the first). */
   unlockStars: number;
+  /** Optional licensed cover artwork (URL). Falls back to procedural art. */
+  cover?: string;
 }
 
 export interface Member {
@@ -178,6 +180,17 @@ export interface ArtistConfig {
   rivals: { name: string; city: string; tint: string }[];
   fanPassName: string;
   currencyName: string;
+  /**
+   * Optional licensed visual assets (URLs, e.g. /artists/<id>/logo.png).
+   * Anything missing falls back to the procedural artwork.
+   */
+  assets?: {
+    logo?: string;
+    /** Band / performer photo used in the level header. */
+    hero?: string;
+    /** Full-bleed background for the welcome screen. */
+    splash?: string;
+  };
 }
 
 export type LocationId = 'studio' | 'arena' | 'museum' | 'backstage' | 'vault' | 'festival';

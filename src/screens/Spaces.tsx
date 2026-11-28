@@ -37,7 +37,7 @@ export function BackstageRoom() {
             </div>
           )}
           <div className="room-poster">
-            <CoverArt motif={fav.motif} p={fav.palette} seed={2} size={86} title={fav.name} />
+            <CoverArt cover={fav.cover} motif={fav.motif} p={fav.palette} seed={2} size={86} title={fav.name} />
           </div>
           {stage >= 4 && (
             <div className="gold-discs">
@@ -112,7 +112,7 @@ export function AlbumWorldScreen({ index }: { index: number }) {
       </div>
       <div className="album-body">
         <div className="album-card">
-          <div className="album-cover"><CoverArt motif={al.motif} p={al.palette} seed={index + 1} size={110} title={al.name} /></div>
+          <div className="album-cover"><CoverArt cover={al.cover} motif={al.motif} p={al.palette} seed={index + 1} size={110} title={al.name} /></div>
           <div className="grow">
             <p className="small">{al.story}</p>
             <button

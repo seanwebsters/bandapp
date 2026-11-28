@@ -5,7 +5,11 @@ import type { AlbumWorld, VaultEntry } from '../artists/types';
 import { openVault, vaultRequirement, vaultUnlocked, useArtist, useGame, toast } from '../state/store';
 import { I } from '../ui/icons';
 import { Btn, Modal, ScreenHeader } from '../ui/kit';
+import { SafeImg } from '../ui/SafeImg';
 import { pop } from '../ui/nav';
+
+const seedOf = (v: VaultEntry) => (v.media?.kind === 'procedural' ? v.media.seed : 1);
+const urlOf = (v: VaultEntry) => (v.media?.kind === 'url' ? v.media.src : undefined);
 
 const KIND: Record<VaultEntry['kind'], string> = {
   photo: 'Behind the scenes',
@@ -16,7 +20,8 @@ const KIND: Record<VaultEntry['kind'], string> = {
   merch: 'Digital merch',
 };
 
-function PhotoArt({ album, seed }: { album: AlbumWorld; seed: number }) {
+function PhotoArt({ album, seed, src }: { album: AlbumWorld; seed: number; src?: string }) {
+  if (src) return <SafeImg src={src} className="vault-photo" fallback={<PhotoArt album={album} seed={seed} />} />;
   const p = album.palette;
   return (
     <svg viewBox="0 0 160 110" className="vault-photo">
@@ -104,7 +109,7 @@ function AudioPlayer({ album, seed, title }: { album: AlbumWorld; seed: number; 
   return (
     <div className="audio-player">
       <div className="ap-cover">
-        <CoverArt motif={album.motif} p={album.palette} seed={seed + 9} size={86} />
+        <CoverArt cover={album.cover} motif={album.motif} p={album.palette} seed={seed + 9} size={86} />
         <span className={`ap-disc ${pb ? 'spinning' : ''}`} />
       </div>
       <div className="grow">
@@ -149,9 +154,9 @@ export function Vault() {
           return (
             <button key={v.id} className={`vault-card ${ok ? 'open' : 'locked'} k-${v.kind}`} style={{ ['--va' as string]: al.palette.accent }} onClick={() => tap(v)}>
               <span className="vault-thumb">
-                {v.kind === 'photo' && <PhotoArt album={al} seed={(v.media as { seed: number } | undefined)?.seed ?? 1} />}
-                {v.kind === 'audio' && <CoverArt motif={al.motif} p={al.palette} seed={3} size={80} />}
-                {v.kind === 'merch' && <CoverArt motif={al.motif} p={al.palette} seed={7} size={80} />}
+                {v.kind === 'photo' && <PhotoArt album={al} seed={seedOf(v)} src={urlOf(v)} />}
+                {v.kind === 'audio' && <CoverArt cover={al.cover} motif={al.motif} p={al.palette} seed={3} size={80} />}
+                {v.kind === 'merch' && <CoverArt cover={al.cover} motif={al.motif} p={al.palette} seed={7} size={80} />}
                 {(v.kind === 'diary' || v.kind === 'lyrics' || v.kind === 'message') && <span className="paper-thumb">{v.body?.slice(0, 60)}</span>}
                 {!ok && <span className="vault-lock"><I.lock size={26} /></span>}
                 {ok && !seen && <span className="new-tag">NEW</span>}
@@ -167,14 +172,15 @@ export function Vault() {
         <Modal onClose={() => setOpen(null)} className={`vault-modal k-${open.kind}`}>
           <div className="eyebrow">{KIND[open.kind]} · {artist.albums[open.album].name}</div>
           <h2>{open.title}</h2>
-          {open.kind === 'photo' && <PhotoArt album={artist.albums[open.album]} seed={(open.media as { seed: number } | undefined)?.seed ?? 1} />}
+          {open.kind === 'photo' && <PhotoArt album={artist.albums[open.album]} seed={seedOf(open)} src={urlOf(open)} />}
           {(open.kind === 'diary' || open.kind === 'message') && <div className="paper">{open.body}</div>}
           {open.kind === 'lyrics' && <div className="paper lined hand">{open.body}</div>}
-          {open.kind === 'audio' && <AudioPlayer album={artist.albums[open.album]} title={open.title} seed={(open.media as { seed: number } | undefined)?.seed ?? 0} />}
+          {open.kind === 'audio' && urlOf(open) && <audio className="vault-audio" controls src={urlOf(open)} />}
+          {open.kind === 'audio' && !urlOf(open) && <AudioPlayer album={artist.albums[open.album]} title={open.title} seed={(open.media as { seed: number } | undefined)?.seed ?? 0} />}
           {open.kind === 'merch' && (
             <div className="merch">
               <div className="merch-phone">
-                <CoverArt motif={artist.albums[open.album].motif} p={artist.albums[open.album].palette} seed={11} size={150} title={artist.name} />
+                <CoverArt cover={artist.albums[open.album].cover} motif={artist.albums[open.album].motif} p={artist.albums[open.album].palette} seed={11} size={150} title={artist.name} />
               </div>
               <Btn tone="pink" wide onClick={() => downloadWallpaper(artist.albums[open.album], artist.name)}>
                 <I.download size={18} /> Download wallpaper

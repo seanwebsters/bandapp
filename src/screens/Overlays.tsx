@@ -9,6 +9,7 @@ import { CoinIcon, I, StarIcon } from '../ui/icons';
 import { Btn, CATEGORY_LABEL, Logo, Modal, RARITY_LABEL } from '../ui/kit';
 import { push, setTab, useNav } from '../ui/nav';
 import { useAlbumOf } from './Collection';
+import { SafeImg } from '../ui/SafeImg';
 
 // ------------------------------------------------------------ Reward layer
 export function RewardLayer() {
@@ -122,6 +123,7 @@ export function Onboarding() {
   if (step === 0) {
     return (
       <div className="splash" onClick={() => { unlockAudio(); sfx.reveal(); setOnboarding(1); }}>
+        {artist.assets?.splash && <SafeImg src={artist.assets.splash} className="splash-photo" fallback={null} />}
         <div className="splash-crowd" />
         <div className="splash-beams"><i /><i /><i /><i /></div>
         <div className="splash-content">
